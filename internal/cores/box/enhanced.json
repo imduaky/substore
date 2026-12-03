@@ -911,17 +911,6 @@
     },
     {
       "type": "selector",
-      "tag": "📥 Download",
-      "outbounds": [
-        "direct",
-        "block",
-        "🙋 Select"
-      ],
-      "default": "🙋 Select",
-      "interrupt_exist_connections": true
-    },
-    {
-      "type": "selector",
       "tag": "🐈 Git",
       "outbounds": [
         "direct",
