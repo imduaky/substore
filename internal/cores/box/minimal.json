@@ -52,6 +52,9 @@
           },
           {
             "preferred_by": "dns-local"
+          },
+          {
+            "query_type": "PTR"
           }
         ],
         "server": "dns-local"
