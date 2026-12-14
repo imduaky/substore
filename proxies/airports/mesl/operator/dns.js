@@ -6,14 +6,14 @@ const operator = (proxies, targetPlatform, context) => {
     if (!rawFileConfig) continue;
 
     if (rawFileConfig?.dns?.nameserver)
-      policy.namseerver = rawFileConfig.dns.nameserver;
+      policy.nameserver = rawFileConfig.dns.nameserver;
     if (rawFileConfig?.hosts) policy.hosts = rawFileConfig.hosts;
 
-    if ((policy.namseerver || []).length > 0 && policy.hosts) break;
+    if ((policy.nameserver || []).length > 0 && policy.hosts) break;
   }
 
-  if (policy.nameserver) {
-    const dnsServerObject = parseStringAsDNS(policy);
+  if (Array.isArray(policy.nameserver) && policy.nameserver.length > 0) {
+    const dnsServerObject = parseStringAsDNS(policy.nameserver[0]);
     if (dnsServerObject)
       proxies = proxies.map((p) => ({
         ...(p ?? {}),
