@@ -359,7 +359,7 @@
           }
         ],
         "action": "sniff",
-        "sniffer": ["http", "tls", "quic", "ssh"],
+        "sniffer": ["tls", "http", "quic", "ssh"],
         "timeout": "50ms"
       },
       {

@@ -287,8 +287,10 @@
         "action": "reject"
       },
       {
+        "rule_set": ["geosite-geolocation-!cn"],
+        "invert": true,
         "action": "sniff",
-        "sniffer": ["http", "tls", "quic", "ssh"],
+        "sniffer": ["tls", "http", "quic", "ssh"],
         "timeout": "30ms"
       },
       {

@@ -422,8 +422,8 @@
         ],
         "action": "sniff",
         "sniffer": [
-          "http",
           "tls",
+          "http",
           "quic",
           "ssh"
         ],
