@@ -1,24 +1,39 @@
 const operator = (proxies, targetPlatform, context) => {
-  const policy = [];
+  const policy = {};
 
   for (const rawFile of context.raw ?? []) {
     const rawFileConfig = ProxyUtils.yaml.safeLoad(rawFile);
-    policy.push(...(rawFileConfig?.dns?.nameserver || []));
-    if (policy.length > 0) break;
+    if (!rawFileConfig) continue;
+
+    if (rawFileConfig?.dns?.nameserver)
+      policy.namseerver = rawFileConfig.dns.nameserver;
+    if (rawFileConfig?.hosts) policy.hosts = rawFileConfig.hosts;
+
+    if ((policy.namseerver || []).length > 0 && policy.hosts) break;
   }
-  if (policy.length == 0) return proxies;
 
-  const dnsServer = policy[0];
-  const dnsServerObject = parseStringAsDNS(dnsServer);
-  if (!dnsServerObject) return proxies;
+  if (policy.nameserver) {
+    const dnsServerObject = parseStringAsDNS(policy);
+    if (dnsServerObject)
+      proxies = proxies.map((p) => ({
+        ...(p ?? {}),
+        props: {
+          ...(p.props ?? {}),
+          dns: dnsServerObject,
+        },
+      }));
+  }
 
-  return proxies.map((p) => ({
-    ...(p ?? {}),
-    props: {
-      ...(p.props ?? {}),
-      dns: dnsServerObject,
-    },
-  }));
+  if (policy.hosts)
+    proxies = proxies.map((proxy) => {
+      if (proxy.server && proxy.server in policy.hosts) {
+        server = policy.hosts[proxy.server] || proxy.server;
+        return { ...proxy, server };
+      }
+      return proxy;
+    });
+
+  return proxies;
 };
 
 const parseStringAsDNS = (dnsServer) => {
