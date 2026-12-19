@@ -343,10 +343,6 @@
         "action": "reject"
       },
       {
-        "rule_set": [
-          "geosite-geolocation-!cn"
-        ],
-        "invert": true,
         "action": "sniff",
         "sniffer": [
           "tls",

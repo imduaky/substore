@@ -206,14 +206,6 @@
         "action": "reject"
       },
       {
-        "type": "logical",
-        "mode": "and",
-        "rules": [
-          {
-            "inbound": ["mixed-in"],
-            "invert": true
-          }
-        ],
         "action": "sniff",
         "sniffer": ["tls", "http", "quic", "ssh"],
         "timeout": "50ms"

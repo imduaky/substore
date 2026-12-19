@@ -410,16 +410,6 @@
         "action": "reject"
       },
       {
-        "type": "logical",
-        "mode": "and",
-        "rules": [
-          {
-            "inbound": [
-              "mixed-in"
-            ],
-            "invert": true
-          }
-        ],
         "action": "sniff",
         "sniffer": [
           "tls",
