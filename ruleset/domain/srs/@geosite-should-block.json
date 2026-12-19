@@ -3,7 +3,6 @@
   "rules": [
     {
       "domain_suffix": [
-        "dns.weixin.qq.com",
         "api.installer.xiaomi.com",
         "userlocations.googleapis.com",
         "locationhistory-pa.googleapis.com",

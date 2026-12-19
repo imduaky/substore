@@ -105,7 +105,7 @@
         "server": "dns-remote"
       },
       {
-        "rule_set": "@geosite-should-block",
+        "rule_set": ["@geosite-should-block", "geosite-category-httpdns-cn"],
         "action": "reject"
       },
       {
@@ -292,7 +292,7 @@
         "timeout": "30ms"
       },
       {
-        "rule_set": "@geosite-should-block",
+        "rule_set": ["@geosite-should-block", "geosite-category-httpdns-cn"],
         "action": "reject"
       },
       {

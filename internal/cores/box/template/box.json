@@ -140,7 +140,7 @@
         "server": "dns-final"
       },
       {
-        "rule_set": "@geosite-should-block",
+        "rule_set": ["@geosite-should-block", "geosite-category-httpdns-cn"],
         "action": "reject"
       },
       {
@@ -355,7 +355,7 @@
         "timeout": "50ms"
       },
       {
-        "rule_set": "@geosite-should-block",
+        "rule_set": ["@geosite-should-block", "geosite-category-httpdns-cn"],
         "action": "reject"
       },
       {

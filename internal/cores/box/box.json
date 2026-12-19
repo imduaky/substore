@@ -145,7 +145,10 @@
         "server": "dns-final"
       },
       {
-        "rule_set": "@geosite-should-block",
+        "rule_set": [
+          "@geosite-should-block",
+          "geosite-category-httpdns-cn"
+        ],
         "action": "reject"
       },
       {
@@ -420,7 +423,10 @@
         "timeout": "50ms"
       },
       {
-        "rule_set": "@geosite-should-block",
+        "rule_set": [
+          "@geosite-should-block",
+          "geosite-category-httpdns-cn"
+        ],
         "action": "reject"
       },
       {
@@ -728,7 +734,6 @@
         "rules": [
           {
             "domain_suffix": [
-              "dns.weixin.qq.com",
               "api.installer.xiaomi.com",
               "userlocations.googleapis.com",
               "locationhistory-pa.googleapis.com",
@@ -772,6 +777,12 @@
         "type": "remote",
         "format": "binary",
         "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-category-entertainment.srs"
+      },
+      {
+        "tag": "geosite-category-httpdns-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-category-httpdns-cn.srs"
       },
       {
         "tag": "geosite-category-ntp",

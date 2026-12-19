@@ -78,7 +78,7 @@
         "action": "reject"
       },
       {
-        "rule_set": "@geosite-should-block",
+        "rule_set": ["@geosite-should-block", "geosite-category-httpdns-cn"],
         "action": "reject"
       },
       {
@@ -209,6 +209,10 @@
         "action": "sniff",
         "sniffer": ["tls", "http", "quic", "ssh"],
         "timeout": "50ms"
+      },
+      {
+        "rule_set": ["@geosite-should-block", "geosite-category-httpdns-cn"],
+        "action": "reject"
       },
       {
         "rule_set": [

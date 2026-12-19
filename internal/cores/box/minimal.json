@@ -83,7 +83,10 @@
         "action": "reject"
       },
       {
-        "rule_set": "@geosite-should-block",
+        "rule_set": [
+          "@geosite-should-block",
+          "geosite-category-httpdns-cn"
+        ],
         "action": "reject"
       },
       {
@@ -259,6 +262,13 @@
       },
       {
         "rule_set": [
+          "@geosite-should-block",
+          "geosite-category-httpdns-cn"
+        ],
+        "action": "reject"
+      },
+      {
+        "rule_set": [
           "geosite-category-ntp",
           "@geosite-akamai@cn",
           "@geosite-steam@cn",
@@ -334,7 +344,6 @@
         "rules": [
           {
             "domain_suffix": [
-              "dns.weixin.qq.com",
               "api.installer.xiaomi.com",
               "userlocations.googleapis.com",
               "locationhistory-pa.googleapis.com",
@@ -360,6 +369,12 @@
         "type": "remote",
         "format": "binary",
         "url": "https://raw.githubusercontent.com/duakc/geoip/refs/heads/release/srs/cn.srs"
+      },
+      {
+        "tag": "geosite-category-httpdns-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-category-httpdns-cn.srs"
       },
       {
         "tag": "geosite-category-ntp",
